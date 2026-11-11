@@ -20,7 +20,7 @@ Local indexing and quick search need neither model. Jev alone enables semantic r
 
 ### Provider
 
-Selecting a provider fills its endpoint. Answer providers include OpenAI, DeepSeek, GLM, OpenRouter, 302.AI and Custom. Jev providers include OpenAI, 302.AI, OpenRouter, Typesafe and Custom.
+Selecting a provider fills its endpoint. Answer providers include OpenAI, DeepSeek, GLM, OpenRouter, 302.AI and Custom. Jev providers include Zleap, OpenAI, 302.AI, OpenRouter, Typesafe and Custom. New installations default to Zleap; existing endpoint and model settings are preserved.
 
 Answer generation and Jev judging use different APIs. Endpoints are not interchangeable simply because they share a provider. A custom service must support the relevant API.
 
@@ -40,7 +40,7 @@ Select **OpenAI** on the Jev card to set **OpenAI Decisions**, API key authentic
 
 **Decision API protocol** distinguishes two formats:
 
-- **Typesafe Noul** preserves the `state` and `noul` format used by the existing 302.AI, Typesafe and OpenRouter decision integrations.
+- **Typesafe Noul** preserves the `state` and `noul` format used by Zleap and the existing 302.AI, Typesafe and OpenRouter decision integrations.
 - **OpenAI Decisions** sends `input` and a `predicate` question array to `/v1/decisions`. The returned `probability` becomes the passage relevance score. A proxy must implement this same protocol.
 
 The scores can have different calibration. After switching, check retrieval with known questions and relevant passages. A probability does not guarantee correctness, and existing Noul thresholds may not have the same effect. Refusals, mismatched candidate counts or names, and invalid probabilities produce errors instead of zero scores.
@@ -60,7 +60,7 @@ The service must implement the Jev judging API. For the CLI, use `sag config --u
 
 **Available models · one per line** controls the answer models shown in the UI. Enter an exact supported model ID on each line, without commas. Duplicates are removed on save. The connection check uses the model and effort selected in **Model for reasoning settings** below.
 
-For Jev, enter one model ID in **Model name**. The current default is `jev-latest`; verify availability with your provider.
+For Jev, enter one model ID in **Model name**. New installations use `Zev-1` on the Zleap Open Platform with base URL `https://api.zleap.com/v1`, requesting `/v1/systemone` with API key authentication. See the [decision model documentation](https://platform.zleap.com/docs/decision). When switching providers, check that the model name is supported.
 
 ### Reasoning effort
 
@@ -76,6 +76,8 @@ Official tool calling for `gpt-6.1-sol` requires the Responses API. This app cur
 
 ### API key
 
+With Zleap selected, **Get API Key** opens the [Open Platform console](https://platform.zleap.com/console). Create a key there and enter it in the Jev card. Configure Zleap decision and 302.AI answer model keys separately.
+
 Enter the key for the selected service. The field is hidden by default; use Show or Hide to inspect it. Leaving a saved field blank preserves its key. **Remove saved key** deletes that key immediately.
 
 When both providers are 302.AI, entering a key can fill the other unconfigured field automatically. Review both configurations before saving.
@@ -83,6 +85,7 @@ When both providers are 302.AI, entering a key can fill the other unconfigured f
 ### Test connection
 
 Use **Test connection** on each card to verify the endpoint, model and key. Then select **Save settings**. Tests may send validation requests and incur provider charges.
+The answer-model test asks for a short reply using the configured model and reasoning effort. A successful connection does not verify tool calling.
 
 ![Separate Jev configuration and connection test](/images/product-jev-en.png)
 
@@ -105,17 +108,19 @@ Keys are stored in the current user's application data directory. macOS uses own
 
 ## MinerU document parsing
 
-Open **Settings → Model settings → Document parsing · MinerU**. It is disabled by default. Choose 302.AI (the default) or MinerU official and enter that provider's API key/token. The endpoint is selected automatically.
+Open **Settings → Model settings → Document parsing · MinerU**. Choose **302.AI** or **MinerU official**. Saving the matching key/token makes MinerU the preferred parser; clearing it restores local parsing.
 
-When enabled, supported PDFs, images and Office documents use MinerU first, then the applicable built-in anydoc parser and installed local Docling on failure. Markdown, text and code remain directly indexed. The app does not switch cloud providers or install components automatically.
+302.AI uses the enterprise knowledge base's MinerU 2.x contract: Base URL `https://api.302ai.cn`, upload at `/302/upload-file`, create with `POST /302/v2/mineru/task`, and poll with `GET /302/v2/mineru/task?task_id=…`. Authentication is `Authorization: Bearer <API Key>`; enter only the key, without the Bearer prefix.
+
+302 parses PDFs only. Defaults are version **2.5**, **Automatic** parsing, a 60-second request timeout, a 2-second polling interval and a 30-minute task deadline. Advanced settings offer versions **2.0 / 2.5** and **Automatic / Text / OCR**. Time limits are client-side controls. Other formats use the applicable built-in parser or installed Docling; components are not installed automatically.
 
 ![MinerU provider, key and connection test](/images/product-mineru-en.png)
 
-**Test connection** uses the current unsaved settings without uploading files or creating a parsing task. Reachability does not prove that a key is valid; the result distinguishes them. Keys are stored separately for each provider. Save settings, then reindex failed files.
+**Test connection** checks only the selected parser endpoint. It accesses no account API logs, uploads no files and creates no task. A 400 / 422 response for missing task parameters establishes reachability only, not parsing permission; 401 / 403 means the request was rejected. Results appear beside the button. Validate actual parsing with a small PDF.
 
-Advanced settings control request timeout, task deadline, polling interval, concurrency, parsing model, OCR, table and formula recognition. PDFs are split to meet provider page and upload limits; only complete results are published, retaining original page numbers. Stored task identifiers allow polling to resume after a timeout. A submission without a returned identifier remains uncertain and falls back locally to avoid blindly submitting it again.
+302 responses support task identifiers, result URLs, direct Markdown and JSON-encoded strings. Split PDF results must preserve page mappings before publication; otherwise parsing falls back locally without truncating content. Both previous 302 choices migrate to this single configuration and retain the saved key.
 
-Remote parsing uploads the original document; see [Data and privacy](/en/docs/privacy). Index history shows each engine, phase, duration and failure.
+MinerU official continues to use `https://mineru.net/api/v4` and its official token, with separate VLM / Pipeline options. Keys are never reused across providers and providers are not switched automatically. Remote parsing sends the original document; see [Data and privacy](/en/docs/privacy).
 
 ## Advanced runtime settings
 
