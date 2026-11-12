@@ -1,0 +1,39 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+warning: function `runtime` is never used
+  --> src/docling_component.rs:93:8
+   |
+93 | pub fn runtime(root: &Path) -> Result<Runtime> {
+   |        ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `write_manifest` is never used
+   --> src/docling_component.rs:258:8
+    |
+258 | pub fn write_manifest(root: &Path, python: &Path, cancel: &dyn Fn() -> bool) -> Result<()> {
+    |        ^^^^^^^^^^^^^^
+
+warning: field `limit` is never read
+  --> src/store.rs:26:5
+   |
+25 | struct PreparationBudget {
+   |        ----------------- field in this struct
+26 |     limit: usize,
+   |     ^^^^^
+
+warning: method `reserve` is never used
+  --> src/store.rs:38:8
+   |
+34 | impl PreparationBudget {
+   | ---------------------- method in this implementation
+...
+38 |     fn reserve(self: &Arc<Self>, bytes: usize, cancelled: impl Fn() -> bool) -> Result<PreparationPermit> {
+   |        ^^^^^^^
+
+warning: `sag-core` (lib) generated 4 warnings
+   Compiling sag-core v0.1.0 (/Users/caishilin/Desktop/personal/SAG-Wiki/core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.96s
+     Running `core/target/debug/examples/responses_probe`
+mcp_agent_round_trip=true approvals=1 calls=1

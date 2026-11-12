@@ -1,0 +1,49 @@
+   Compiling sag-protocol v0.1.0 (/Users/caishilin/Desktop/personal/SAG-Wiki/protocol)
+   Compiling sag-client v0.1.0 (/Users/caishilin/Desktop/personal/SAG-Wiki/client)
+   Compiling sag-core v0.1.0 (/Users/caishilin/Desktop/personal/SAG-Wiki/core)
+warning: function `runtime` is never used
+  --> src/docling_component.rs:93:8
+   |
+93 | pub fn runtime(root: &Path) -> Result<Runtime> {
+   |        ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `write_manifest` is never used
+   --> src/docling_component.rs:258:8
+    |
+258 | pub fn write_manifest(root: &Path, python: &Path, cancel: &dyn Fn() -> bool) -> Result<()> {
+    |        ^^^^^^^^^^^^^^
+
+warning: field `limit` is never read
+  --> src/store.rs:26:5
+   |
+25 | struct PreparationBudget {
+   |        ----------------- field in this struct
+26 |     limit: usize,
+   |     ^^^^^
+
+warning: method `reserve` is never used
+  --> src/store.rs:38:8
+   |
+34 | impl PreparationBudget {
+   | ---------------------- method in this implementation
+...
+38 |     fn reserve(self: &Arc<Self>, bytes: usize, cancelled: impl Fn() -> bool) -> Result<PreparationPermit> {
+   |        ^^^^^^^
+
+warning: `sag-core` (lib) generated 4 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 17.38s
+     Running `core/target/debug/examples/responses_probe`
+endpoint=https://api.openai.com/v1/responses
+effort=Low reply=OK input=Some(89) output=Some(5)
+effort=Medium reply=OK input=Some(89) output=Some(18)
+effort=High reply=OK input=Some(89) output=Some(37)
+effort=Xhigh reply=OK input=Some(89) output=Some(64)
+default_connection=连接成功
+sag_agent_round_trip=true searches=1 deltas=17 usage=Some((Some(2028), Some(94)))
+conversation_history=true
+round=0 calls=1 reasoning_items=0 encrypted_items=0 usage=Some(135)/Some(13)
+round=1 calls=1 reasoning_items=0 encrypted_items=0 usage=Some(162)/Some(13)
+round=2 calls=0 reasoning_items=1 encrypted_items=1 usage=Some(189)/Some(47)
+two_tool_rounds=true

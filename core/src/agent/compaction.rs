@@ -72,7 +72,12 @@ async fn summarize(
     client: &reqwest::Client, config: &ModelConfig, key: &str,
     messages: &[Value], budget: usize, allowance: usize, timeout: u64, runtime: &sag_protocol::runtime::RuntimeSettings, cancel: &CancellationToken,
 ) -> Result<(String, Option<usize>, Option<usize>)> {
-    let transcript = messages.iter().map(Value::to_string).collect::<Vec<_>>().join("\n");
+    let transcript = messages.iter().map(|message| {
+        let mut message = message.clone();
+        // Opaque reasoning state is replayed to Responses, never summarized as text.
+        if let Some(fields) = message.as_object_mut() { fields.remove("response_items"); }
+        message.to_string()
+    }).collect::<Vec<_>>().join("\n");
     ensure!(!transcript.is_empty(), "没有可总结的上下文");
     let target = allowance.min(budget / 5).min(2048);
     let system = format!("{PROMPT}\n摘要目标长度不超过 {target} tokens。只返回摘要正文。");

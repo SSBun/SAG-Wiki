@@ -1,0 +1,8 @@
+
+> sag-desktop@0.2.8 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: /Users/caishilin/Desktop/personal/SAG-Wiki
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings

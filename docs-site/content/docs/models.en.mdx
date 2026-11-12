@@ -34,7 +34,7 @@ Jev accepts a base URL such as `http://127.0.0.1:8000/v1`, or a complete `/syste
 
 ### OpenAI configuration
 
-Select **OpenAI** on the answer card. Use `https://api.openai.com/v1`, enter one available model ID per line and supply an OpenAI API key. Models must support **Chat Completions and tool calling**. Models that only support Responses cannot be used here. The connection check verifies a text reply; check tool calling separately in Q&A.
+Select **OpenAI** on the answer card. Use `https://api.openai.com/v1`, enter one available model ID per line and supply an OpenAI API key. `gpt-6.1-sol` automatically uses the **Responses API** for streamed answers, reasoning effort and SAG/MCP tools. Other models continue to use Chat Completions and must support that endpoint and tool calling. A custom service can use a full `/responses` URL if it supports Responses requests, streaming events and function calls. A base URL does not automatically switch other models to Responses. The connection check verifies a text reply; check tool calling separately in Q&A.
 
 Select **OpenAI** on the Jev card to set **OpenAI Decisions**, API key authentication and the `gpt-6-luna` model. The official Decisions reference currently lists only this model; access depends on your account. Enter a key in each card. A ChatGPT or Codex subscription login does not replace an API key.
 
@@ -66,11 +66,11 @@ For Jev, enter one model ID in **Model name**. New installations use `Zev-1` on 
 
 On the answer card, select an available model in **Model for reasoning settings**, then open **Reasoning effort**. This shares the saved per-model setting with Chat settings and the chat composer. Save changes to apply them. Selecting a model for configuration does not change the model used by the current conversation.
 
-For `gpt-6.1-sol` at the official OpenAI URL, `https://api.openai.com/v1`, the options are **Default, Low, Medium, High and Very high**. Default omits the parameter; the other options send `reasoning_effort` as `low`, `medium`, `high` and `xhigh`. Default uses the service default and does not disable reasoning. Live requests on 2026-11-11 verified these four explicit values. Although the model page lists `max`, the Chat Completions endpoint rejected that value, so it is not offered.
+For `gpt-6.1-sol` at the official OpenAI URL, `https://api.openai.com/v1`, the options are **Default, Low, Medium, High and Very high**. Default omits the effort parameter; the other options send Responses `reasoning.effort` as `low`, `medium`, `high` and `xhigh`. Default uses the service default and does not disable reasoning. Live requests verified all four explicit values. Earlier Chat Completions requests rejected `max`, so it remains unavailable in the interface.
 
 Other models and proxy URLs show only mapped levels. Unknown model/service combinations retain Default. A model name does not establish a proxy's parameter support. This option does not apply to Jev or Decisions.
 
-Official tool calling for `gpt-6.1-sol` requires the Responses API. This app currently uses Chat Completions for chat. Reasoning levels work for text generation, but this change does not add SAG or MCP tool calling for that model.
+`gpt-6.1-sol` can use reasoning effort with enabled SAG/MCP tools. Each tool round returns function results and encrypted reasoning items. Tool permissions, confirmation requirements and call limits still apply. Requests set `store: false` and do not depend on stored OpenAI responses. Follow-up questions use local conversation history and summaries. Encrypted reasoning items are used only during the current answer's tool rounds and are not saved with the conversation. Jev/Decisions continues to use its separate endpoint.
 
 ![Per-model reasoning effort on the provider settings page](/images/product-provider-thinking-en.png)
 

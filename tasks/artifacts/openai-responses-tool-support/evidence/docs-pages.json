@@ -1,0 +1,47 @@
+[
+  {
+    "path": "/en/docs/models",
+    "status": 200,
+    "contains_responses": true
+  },
+  {
+    "path": "/zh/docs/models",
+    "status": 200,
+    "contains_responses": true
+  },
+  {
+    "path": "/en/docs/chat",
+    "status": 200,
+    "contains_responses": true
+  },
+  {
+    "path": "/zh/docs/chat",
+    "status": 200,
+    "contains_responses": true
+  },
+  {
+    "search_locale": "en",
+    "status": 200,
+    "results": 12,
+    "urls": [
+      "/en/docs/architecture",
+      "/en/docs/architecture#modules",
+      "/en/docs/models",
+      "/en/docs/models#openai-configuration",
+      "/en/docs/models#advanced-runtime-settings",
+      "/en/docs/models#mineru-document-parsing"
+    ]
+  },
+  {
+    "search_locale": "zh",
+    "status": 200,
+    "results": 5,
+    "urls": [
+      "/zh/docs/models",
+      "/zh/docs/models#openai-配置",
+      "/zh/docs/models#思考强度",
+      "/zh/docs/chat",
+      "/zh/docs/chat#按模型保存的设置"
+    ]
+  }
+]

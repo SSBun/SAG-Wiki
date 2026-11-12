@@ -34,7 +34,7 @@ Jev 可填写基础地址（如 `http://127.0.0.1:8000/v1`），也可填写完�
 
 ### OpenAI 配置
 
-问答卡片选择 **OpenAI**，接口地址为 `https://api.openai.com/v1`。每行填写一个账号可用、支持 **Chat Completions 和工具调用**的模型 ID，并填写 OpenAI API Key。这里只支持该聊天端点；仅支持 Responses 的模型不能直接使用。连接测试检查普通文本回复，工具调用能力仍需在实际问答中确认。
+问答卡片选择 **OpenAI**，接口地址为 `https://api.openai.com/v1`。每行填写一个账号可用的模型 ID，并填写 OpenAI API Key。`gpt-6.1-sol` 自动使用 **Responses API**，支持流式回答、思考强度和 SAG／MCP 工具调用。其他模型继续使用 Chat Completions，需支持该端点与工具调用。自定义服务也可填写完整 `/responses` 地址，但必须兼容 Responses 的请求、流式事件和函数调用格式；基础地址不会自动为其他模型切换协议。连接测试检查普通文本回复，工具调用能力仍需在实际问答中确认。
 
 在 Jev 卡片选择 **OpenAI**，会自动选择 **OpenAI Decisions** 协议、API Key 鉴权和 `gpt-6-luna` 模型。OpenAI 官方文档目前仅列出此 Decisions 模型，实际权限以账号为准。两张卡片分别填写密钥；ChatGPT／Codex 订阅登录不能代替 API Key。
 
@@ -66,11 +66,11 @@ Jev 的 **模型名称** 填写一个 Jev 模型 ID。首次默认使用 Zleap �
 
 在问答模型卡片的 **配置思考强度的模型** 中选择一个已填写的模型，再打开 **思考强度** 选择档位。它与“问答设置”及问答输入框使用同一份按模型保存的配置，修改任一入口后保存即可生效。选择配置对象不会切换当前对话使用的模型。
 
-OpenAI 官方地址 `https://api.openai.com/v1` 下的 `gpt-6.1-sol` 提供 **默认、低、中、高、很高**，分别对应不发送参数及 `reasoning_effort` 的 `low / medium / high / xhigh`。“默认”沿用服务默认值，不表示关闭思考。2026-11-11 实际请求验证了四个显式档位；虽然模型页列出 `max`，当次 Chat Completions 接口明确拒绝该值，因此界面不提供此档位。
+OpenAI 官方地址 `https://api.openai.com/v1` 下的 `gpt-6.1-sol` 提供 **默认、低、中、高、很高**，分别对应不发送强度参数及 Responses 的 `reasoning.effort` 值 `low / medium / high / xhigh`。“默认”沿用服务默认值，不表示关闭思考。四个显式档位已通过实际请求验证；此前 Chat Completions 实测拒绝 `max`，界面仍不提供此档位。
 
 其他模型或代理地址仅显示已适配的档位；无法识别的模型／服务组合保持默认，不能从模型名称推断代理支持相同参数。Jev／Decisions 不使用此选项。
 
-`gpt-6.1-sol` 的官方工具调用需要 Responses API。本应用当前聊天使用 Chat Completions；思考档位可用于文本生成，但此次适配没有增加该模型的 SAG／MCP 工具调用支持。
+`gpt-6.1-sol` 的思考强度可以与已启用的 SAG／MCP 工具共同使用。多轮工具调用会回传函数结果与加密推理项；工具权限、确认要求和调用次数限制继续生效。请求设置 `store: false`，不依赖 OpenAI 保存响应。后续用户追问沿用本地对话与摘要；加密推理项仅用于当前回答的工具续接，不写入已保存的对话。Jev／Decisions 仍使用独立接口。
 
 ![模型供应商页中按模型选择思考强度](/images/product-provider-thinking-cn.png)
 

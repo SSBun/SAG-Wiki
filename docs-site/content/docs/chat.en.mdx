@@ -104,7 +104,7 @@ Location: **Settings → Q&A settings**. Select the answer model you want to con
 
 Use the reasoning options actually shown by the UI. Some models offer Off, Low, Medium, High, Very high or Maximum. You can also configure the model and reasoning level under **Settings → Model settings → Chat model (LLM)**. Both settings pages and the chat composer share the same saved per-model value.
 
-For `gpt-6.1-sol` at the official OpenAI endpoint, the mapped levels are Low, Medium, High, Very high (`low / medium / high / xhigh`) and Default. Default omits the effort parameter. The model page lists `max`, but the Chat Completions endpoint rejected it in live verification on 2026-11-11, so it is not offered. Official tool calling for this model requires Responses; this reasoning change does not add tool support to the existing Chat Completions path.
+For `gpt-6.1-sol` at the official OpenAI endpoint, the app uses Responses with Low, Medium, High, Very high (`low / medium / high / xhigh`) and Default. Default omits the effort parameter; explicit levels use `reasoning.effort`. Enabled SAG/MCP tools can be used with reasoning, and tool results are sent back to the model to continue its answer. Earlier Chat Completions requests rejected `max`, so it remains unavailable. The connection check verifies a text reply; tool availability also depends on tool configuration and permissions.
 
 Unsupported means the specific model/service combination has no mapped reasoning parameter; it does not mean the model is unusable. Restore Default in that case.
 

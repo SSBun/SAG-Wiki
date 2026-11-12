@@ -1,0 +1,33 @@
+
+> sag-desktop@0.2.8 build
+> svelte-check --tsconfig ./tsconfig.json && vite build
+
+Loading svelte-check in workspace: /Users/caishilin/Desktop/personal/SAG-Wiki
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+vite v6.4.4 building for production...
+transforming...
+✓ 2783 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              0.41 kB │ gzip:   0.29 kB
+dist/assets/document-bridge-B9uFjoEO.js      2.09 kB
+dist/assets/brand-icon-DEnxWZd3.png         32.71 kB
+dist/assets/MarkdownReader-Tak521DJ.css      0.14 kB │ gzip:   0.12 kB
+dist/assets/ExploreGraph--CDwVSma.css        0.35 kB │ gzip:   0.26 kB
+dist/assets/markdown-zILQ7bX1.css            1.43 kB │ gzip:   0.54 kB
+dist/assets/RichEditor-S9amug5z.css          8.63 kB │ gzip:   1.98 kB
+dist/assets/index-UbPICbm5.css             269.22 kB │ gzip:  43.16 kB
+dist/assets/document-model-CEZhl2Cc.js       1.89 kB │ gzip:   0.94 kB
+dist/assets/MarkdownReader-addDWKJM.js       5.40 kB │ gzip:   2.65 kB
+dist/assets/RichEditor-BblPMGBu.js          22.41 kB │ gzip:   9.47 kB
+dist/assets/ExploreGraph-BD5VTsUY.js       178.71 kB │ gzip:  44.79 kB
+dist/assets/index-BgaKBImq.js              923.99 kB │ gzip: 290.19 kB
+dist/assets/markdown-DNLaIC58.js         1,234.00 kB │ gzip: 432.78 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.49s

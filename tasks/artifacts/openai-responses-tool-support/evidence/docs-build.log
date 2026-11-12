@@ -1,0 +1,60 @@
+
+> sag-wiki-docs@0.0.50 build
+> next build
+
+▲ Next.js 16.4.2 (Turbopack)
+[MDX] generated files in 1.5484169999999722ms
+✓ Running next.config.mjs took 266ms
+
+  Creating an optimized production build ...
+Found 2 warnings while optimizing generated CSS:
+
+Issue #1:
+[2m│     }[22m
+[2m│   }[22m
+[2m│[22m   .\[\&_\:\:highlight\(fd-search\)\]\:text-fd-primary ::highlight(fd-search) {
+[2m┆[22m                                                                   [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│     color: var(--color-fd-primary);[22m
+[2m│   }[22m
+
+Issue #2:
+[2m│     color: var(--color-fd-primary);[22m
+[2m│   }[22m
+[2m│[22m   .\[\&_\:\:highlight\(fd-search\)\]\:underline ::highlight(fd-search) {
+[2m┆[22m                                                             [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│     text-decoration-line: underline;[22m
+[2m│   }[22m
+
+✓ Compiled successfully in 3.9s
+  Running TypeScript ...
+  Finished TypeScript in 357ms ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/43) ...
+  Generating static pages using 9 workers (10/43) 
+  Generating static pages using 9 workers (21/43) 
+  Generating static pages using 9 workers (32/43) 
+✓ Generating static pages using 9 workers (43/43) in 747ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├ ƒ /[lang]
+├   /[lang]/docs/[[...slug]]
+│ ├ ● /en/docs/agents
+│ ├ ● /en/docs/architecture
+│ ├ ● /en/docs/chat
+│ └ ● [+35 more paths]
+├ ƒ /api/markdown/[lang]/[[...slug]]
+├ ƒ /api/search
+├ ○ /llms-full.txt
+└ ○ /llms.txt
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

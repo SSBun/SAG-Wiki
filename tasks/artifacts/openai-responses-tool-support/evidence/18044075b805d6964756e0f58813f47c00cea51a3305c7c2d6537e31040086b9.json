@@ -1,0 +1,221 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "openai-responses-tool-support",
+  "files": [
+    {
+      "path": "core/src/agent.rs",
+      "sha256": "3dc59b7ec1265ac1ef0fabb541fc5ad5ca79c7adb15b74f508442510a9511095",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "cc3cf76cc40c37994468883473926f86b429af4e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "cc3cf76cc40c37994468883473926f86b429af4e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "core/src/agent/compaction.rs",
+      "sha256": "f4a8bbd1b34efdcdc9a54d20b53543aa6f09fa36606ab1d3a24d1ff3d534ed29",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "39993bad523c9fc7f90bd30bddbd3204dc487a00"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "39993bad523c9fc7f90bd30bddbd3204dc487a00",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "core/src/models.rs",
+      "sha256": "74805360054857271cb134b048aea4355c9c1ba410c368d4decd8b056605d0d4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "82257c7e82b027e334d9f27718c71f7f7158312a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "82257c7e82b027e334d9f27718c71f7f7158312a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "core/src/models/responses.rs",
+      "sha256": "f9166e0024812e3b3d3a734aafea097d3f5a5823e277ff69bf597ff4c5490462",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs-site/content/docs/chat.en.mdx",
+      "sha256": "2b4a65f885d8379a2cbabfc69ba5599cb0978049aa7223d62ea00fe1e0ad4ea0",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5fb317a7e3ad469a153b26f48fee39b9e9e731af"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5fb317a7e3ad469a153b26f48fee39b9e9e731af",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs-site/content/docs/chat.mdx",
+      "sha256": "781fcd7c3f11decf7d1b8a8414503cd1576d1eb8d6a6bdde8b2a1e1d703058b8",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "0ddc6aef367e0347d1b7925876ec2977d114a303"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "0ddc6aef367e0347d1b7925876ec2977d114a303",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs-site/content/docs/models.en.mdx",
+      "sha256": "1ba890ed6433f21053001a061d01f668c223cef0ac69f325edb50e68b05d2be1",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2745e51c2437a4698b0e6cfd7bfac7b393ebccc9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2745e51c2437a4698b0e6cfd7bfac7b393ebccc9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "docs-site/content/docs/models.mdx",
+      "sha256": "4120180e886e067e73f4fe478b2f654d6eda0582d483fad3b96ab75e027afc3d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "0defb87bb555f9a46abf188a3eb49ecc0c78d670"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "0defb87bb555f9a46abf188a3eb49ecc0c78d670",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/openai-responses-tool-support/evidence/cargo-check.log",
+      "sha256": "0e5c28343e9809a09c2e16fc0fd545c50e387f2d1a6b20dc796f7049383c78bb",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/openai-responses-tool-support/evidence/docs-build.log",
+      "sha256": "ca0395d612c97c319d58ccebfd7f58522358f8c44118925e10014844a42debef",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/openai-responses-tool-support/evidence/docs-pages.json",
+      "sha256": "e74aef3f0367c706f0ab94fc8381e383a0bfbc4ffbb21c2132388d75d4406999",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/openai-responses-tool-support/evidence/frontend-build.log",
+      "sha256": "18b851832db794555a264fd7e5f4114da448fcc1e195ff2b2dc07233c38b65b0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/openai-responses-tool-support/evidence/frontend-check.log",
+      "sha256": "db7878ebe1916650ecc3a0acf2abc4926905c84525e8b56a013599c8bb610d32",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/openai-responses-tool-support/evidence/live.log",
+      "sha256": "a2e6e4b1ff49eb8c47304b02c1451d3d79d9b9d580dd05d67df8f24314601edd",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/openai-responses-tool-support/evidence/mcp.log",
+      "sha256": "0b8f295a201e1eff943172d6fe86efaf065a388efb5d9097a5920644f528777f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/openai-responses-tool-support/evidence/responses-server.py",
+      "sha256": "f54418a76123cce608bcb0df6595eb8644b71bd8d5978f41927b508fa3530851",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/openai-responses-tool-support/evidence/responses_probe.rs",
+      "sha256": "2bd32b0588350fc0a38b6d9299e291fd0adc58ad0c47f543996cbc6211c169f2",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/openai-responses-tool-support/evidence/responses_transport_probe.rs",
+      "sha256": "a8f43ddabb1bcfd709310d716bee46fc237bc06cc60bb7eeea01586dfb10ad8d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/openai-responses-tool-support/evidence/transport.log",
+      "sha256": "86a73c931afae2168d386c451c1bdc7940deecee6e6f1b525ec70751f8d2cbb1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

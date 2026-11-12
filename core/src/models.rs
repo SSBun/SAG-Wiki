@@ -1,3 +1,5 @@
+mod responses;
+
 use sag_protocol::runtime::RuntimeSettings;
 use crate::types::{Candidate, DecisionProtocol, ModelAuthMode, ModelConfig};
 use anyhow::{anyhow, bail, Context, Result};
@@ -101,6 +103,10 @@ pub fn check_key_provider(previous: &ModelConfig, next: &ModelConfig, key: &str,
 
 pub fn endpoint(config: &ModelConfig, jev: bool) -> String {
     let Ok(mut url) = reqwest::Url::parse(config.url.trim()) else { return config.url.clone(); };
+    if !jev && responses::enabled(config) {
+        responses::endpoint(&mut url);
+        return url.into();
+    }
     let path = url.path().trim_end_matches('/');
     let complete = if jev { path.ends_with("/decisions") || path.ends_with("/systemone") }
         else { path.ends_with("/chat/completions") };
@@ -661,6 +667,7 @@ pub async fn answer_with_runtime(
 pub struct ChatTurn {
     pub text: String,
     pub tool_calls: Vec<Value>,
+    pub response_items: Vec<Value>,
     pub input_tokens: Option<usize>,
     pub output_tokens: Option<usize>,
 }
@@ -683,6 +690,9 @@ pub async fn chat_turn_with_runtime(
     client: &Client, config: &ModelConfig, key: &str, payload: &Value, timeout: u64,
     runtime: &RuntimeSettings, cancel: &CancellationToken, mut emit: impl FnMut(ChatDelta<'_>),
 ) -> Result<ChatTurn> {
+    if responses::enabled(config) {
+        return responses::chat_turn(client, config, key, payload, timeout, runtime, cancel, emit).await;
+    }
     let response = request_with_runtime(
         client,
         &endpoint(config, false),
@@ -720,6 +730,7 @@ pub async fn chat_turn_with_runtime(
                 }
                 return Ok(ChatTurn {
                     tool_calls: calls.into_values().collect(),
+                    response_items: Vec::new(),
                     text: full,
                     input_tokens,
                     output_tokens,
@@ -777,6 +788,7 @@ pub async fn chat_turn_with_runtime(
     }
     Ok(ChatTurn {
         tool_calls: calls.into_values().collect(),
+        response_items: Vec::new(),
         text: full,
         input_tokens,
         output_tokens,
@@ -803,6 +815,10 @@ pub async fn test_connection(
         }
         payload
     };
+    if kind != "jev" && responses::enabled(config) {
+        chat_turn_with_runtime(client, config, key, &payload, timeout, &Default::default(), &cancel, |_| {}).await?;
+        return Ok("连接成功".into());
+    }
     let data: Value = request(
         client,
         &endpoint(config, kind == "jev"),
