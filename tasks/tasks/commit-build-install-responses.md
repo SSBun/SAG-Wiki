@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In Progress (2026-11-12 10:57) |
+| Status | Completed (2026-11-12 11:15) |
 | Artifacts | [Artifacts](../artifacts/commit-build-install-responses/) |
 | Kind | Task |
 
@@ -56,3 +56,25 @@ Release app／DMG 构建成功，产物及安装位置 codesign 验证和 hdiuti
 
 - T1: 全部既有有效改动已提交 71c1a508aa5a6c21f753accad4dae28f46d6a848，包括源码、双语文档、记忆及历史任务证据，并补齐被 *.log 忽略的必要验证日志。
 - T2: Release 0.2.8 / release-c7bcd83d3bddb4af 已安装；签名及 DMG 验证通过，DMG／构建／安装 app 树摘要相同；原生窗口与隔离服务已观察，配套 CLI 及安装凭据一致，shell 配置与日常数据不变，验证实例已停止。见 evidence/installation.json 与 installed-launch.png；未公证、未运行测试套件或日常库启动。
+- Review gate: Passed — 独立只读审查 round-01 无确认问题；主会话审查后重新核对实际 App 树、DMG、CLI／receipt、日常数据、shell 配置摘要和隔离进程停止，均一致；Git cat-file 验证两个提交存在，当前只剩最终记录待提交。
+## Review Assessment
+
+- Schema: task-review-assessment/v1
+- Level: R2
+- State: Current
+- Reason: 应用与配套受管理 CLI 替换涉及运行产物身份和日常数据边界，需要独立审查安装证据。
+- Snapshot: snapshot:tasks/artifacts/commit-build-install-responses/evidence/2ba9214b75b100c17214b500c16335bff5c4a1f87e2dfb70509715303ef63536.json#2ba9214b75b100c17214b500c16335bff5c4a1f87e2dfb70509715303ef63536
+- Evidence: Result T1/T2、Self Assessment 与 installation.json：签名、DMG／App 字节一致、CLI 同构建、隔离启动和数据不变。
+- Task fingerprint: 2320868ca7eb10d4b6fbc96abf2497ce6b83db8b1da3ae5065a76671c89c1f1c
+
+## Review Reports
+
+- Schema: task-review-reports/v1
+
+| Round | Report | Snapshot | Outcome | SHA256 |
+| --- | --- | --- | --- | --- |
+| 01 | [Round 01](../artifacts/commit-build-install-responses/reviews/round-01.md) | snapshot:tasks/artifacts/commit-build-install-responses/evidence/2ba9214b75b100c17214b500c16335bff5c4a1f87e2dfb70509715303ef63536.json#2ba9214b75b100c17214b500c16335bff5c4a1f87e2dfb70509715303ef63536 | no blocking findings | 56b93ca4e0f5ec97678d3f3c899c0a7cbd6a2bc7a01034b44082e66acfbfb827 |
+
+## Verification
+
+- Passed: 审查后实际安装 App 与构建树、DMG、CLI／receipt 均匹配安装记录；签名通过，数据及 shell 配置未变，隔离 app／service 已退出；check-evidence snapshot verified。Self Assessment 仍适用。最终生命周期与审查记录随最后提交保存，不改已构建源码。

@@ -1,0 +1,176 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "commit-build-install-responses",
+  "files": [
+    {
+      "path": "core/src/agent.rs",
+      "sha256": "3dc59b7ec1265ac1ef0fabb541fc5ad5ca79c7adb15b74f508442510a9511095",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "0c697fb5979f0f95151e18c3e878bd60ec58e8e9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "0c697fb5979f0f95151e18c3e878bd60ec58e8e9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "core/src/agent/compaction.rs",
+      "sha256": "f4a8bbd1b34efdcdc9a54d20b53543aa6f09fa36606ab1d3a24d1ff3d534ed29",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5f3754fe2303b7e1a04da0fe24c935980eb17c06"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5f3754fe2303b7e1a04da0fe24c935980eb17c06",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "core/src/models.rs",
+      "sha256": "74805360054857271cb134b048aea4355c9c1ba410c368d4decd8b056605d0d4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ae4fdd1b289ce62a9accc1f801b175ac27235acc"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ae4fdd1b289ce62a9accc1f801b175ac27235acc",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "core/src/models/responses.rs",
+      "sha256": "f9166e0024812e3b3d3a734aafea097d3f5a5823e277ff69bf597ff4c5490462",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "fc645e567c92423d5acfaf3f81c2c4970085b199"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "fc645e567c92423d5acfaf3f81c2c4970085b199",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/commit-build-install-responses/evidence/build-output.txt",
+      "sha256": "a16c99f025c27fe174ee276d7114d8ac95a514e30f37c4d96aede22c1b482568",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2407fdce22f014b52b272b986920df7c0bf3cb31"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2407fdce22f014b52b272b986920df7c0bf3cb31",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/commit-build-install-responses/evidence/build-result.json",
+      "sha256": "edf48f79c875917fc8059b4a87240b6ba0c2d430f535368a11a229c073a2a5b2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "a00c44bb9198c4a9d7b9f796383a0b3bccac578e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "a00c44bb9198c4a9d7b9f796383a0b3bccac578e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/commit-build-install-responses/evidence/build_app.py",
+      "sha256": "f03cf0c003ee31f4a5a51ff118ff16ff1f4139d2e3a04a319956eb7860eb197c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "89aa85b0aff4b160c4df685b96fe06e47d2bf038"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "89aa85b0aff4b160c4df685b96fe06e47d2bf038",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/commit-build-install-responses/evidence/install_app.py",
+      "sha256": "a2dc184285aa1724fd0020bab26bcb1f35dd103df82e6f851fbaf4058e617313",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1753ad5aec032b7ef202ff749493ca9283f2ef91"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1753ad5aec032b7ef202ff749493ca9283f2ef91",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/commit-build-install-responses/evidence/installation.json",
+      "sha256": "9da7066d368cf4e3999135fc4030eede0a060feec25a0d3fd4a4b4e7e8cccccf",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "132365c2334cc64d43e9b7d5b4f7b5246171a306"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "132365c2334cc64d43e9b7d5b4f7b5246171a306",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/commit-build-install-responses/evidence/installed-launch.png",
+      "sha256": "c7203e6d981ddcbffe87d5505c3e89683993e8538851da60279491126cf6d0c4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "0805ddc24b0e547ba5eee01d748038ede704829f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "0805ddc24b0e547ba5eee01d748038ede704829f",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

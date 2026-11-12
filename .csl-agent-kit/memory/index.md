@@ -2,7 +2,7 @@
 schema: csl-memory-index/v4
 formatVersion: 5
 scope: project
-generation: 19e36cc59a76e54288b9b9e73ce72a5524592feb4bf3fd3d61bdc8fde8712124
+generation: ca0610ac214e019afff995c3b84109fea03bd8abaf02b149e4675d57a01f3bb8
 count: 3
 entries: entries
 ---
@@ -15,7 +15,7 @@ entries: entries
 
 SAG-Wiki 的上游、本地构建与服务隔离条件、组件职责、文档折叠链路及模型协议边界。
 
-sha256: 7443e94c801833774b86b0f33d8e92cdeb8cc39ce63c06c0ef55ea7d9f8183b6
+sha256: d693fdfe7100e61de246011b5276845633eed5c57aa466e787edae276a1f84fd
 
 ## [项目通用经验](entries/lessons.md)
 
