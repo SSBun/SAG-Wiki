@@ -1,0 +1,153 @@
+
+> sag-desktop@0.2.8 tauri
+> tauri build --bundles app,dmg
+
+        Info Looking up installed tauri packages to check mismatched versions...
+     Running beforeBuildCommand `npm run build:clipper:desktop && npm run build:cli && npm run build`
+
+> sag-desktop@0.2.8 build:clipper:desktop
+> npm --prefix browser-extension ci --ignore-scripts && node browser-extension/build.mjs --desktop
+
+
+added 30 packages, and audited 31 packages in 20s
+
+16 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Safari installer not supplied; desktop Safari export is disabled.
+Extension packages: /Users/caishilin/Desktop/personal/SAG-Wiki/src-tauri/clipper
+
+> sag-desktop@0.2.8 build:cli
+> node scripts/build-cli.mjs
+
+   Compiling sag-protocol v0.1.0 (/Users/caishilin/Desktop/personal/SAG-Wiki/protocol)
+   Compiling sag-client v0.1.0 (/Users/caishilin/Desktop/personal/SAG-Wiki/client)
+   Compiling sag-core v0.1.0 (/Users/caishilin/Desktop/personal/SAG-Wiki/core)
+warning: function `runtime` is never used
+  --> /Users/caishilin/Desktop/personal/SAG-Wiki/core/src/docling_component.rs:93:8
+   |
+93 | pub fn runtime(root: &Path) -> Result<Runtime> {
+   |        ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `write_manifest` is never used
+   --> /Users/caishilin/Desktop/personal/SAG-Wiki/core/src/docling_component.rs:258:8
+    |
+258 | pub fn write_manifest(root: &Path, python: &Path, cancel: &dyn Fn() -> bool) -> Result<()> {
+    |        ^^^^^^^^^^^^^^
+
+warning: field `limit` is never read
+  --> /Users/caishilin/Desktop/personal/SAG-Wiki/core/src/store.rs:26:5
+   |
+25 | struct PreparationBudget {
+   |        ----------------- field in this struct
+26 |     limit: usize,
+   |     ^^^^^
+
+warning: method `reserve` is never used
+  --> /Users/caishilin/Desktop/personal/SAG-Wiki/core/src/store.rs:38:8
+   |
+34 | impl PreparationBudget {
+   | ---------------------- method in this implementation
+...
+38 |     fn reserve(self: &Arc<Self>, bytes: usize, cancelled: impl Fn() -> bool) -> Result<PreparationPermit> {
+   |        ^^^^^^^
+
+warning: `sag-core` (lib) generated 4 warnings
+   Compiling sag-cli v0.2.8 (/Users/caishilin/Desktop/personal/SAG-Wiki/cli)
+warning: constant `HARNESS_NAMES` is never used
+  --> src/install.rs:10:11
+   |
+10 | pub const HARNESS_NAMES: [&str; 3] = ["claude-code", "codex", "opencode"];
+   |           ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `Installation` is never constructed
+  --> src/install.rs:42:12
+   |
+42 | pub struct Installation {
+   |            ^^^^^^^^^^^^
+
+warning: function `keep_installed` is never used
+  --> src/install.rs:72:4
+   |
+72 | fn keep_installed(record: &Receipt) -> Result<bool> {
+   |    ^^^^^^^^^^^^^^
+
+warning: function `export_skill` is never used
+   --> src/install.rs:227:8
+    |
+227 | pub fn export_skill(parent: &Path) -> Result<PathBuf> {
+    |        ^^^^^^^^^^^^
+
+warning: function `inspect` is never used
+   --> src/install.rs:238:8
+    |
+238 | pub fn inspect(name: &str, path: &Path) -> Result<Installation> {
+    |        ^^^^^^^
+
+warning: function `bootstrap` is never used
+   --> src/install.rs:345:8
+    |
+345 | pub fn bootstrap(home: &Path, source: &Path) -> Result<()> {
+    |        ^^^^^^^^^
+
+warning: `sag-cli` (bin "sag") generated 6 warnings
+    Finished `release` profile [optimized] target(s) in 2m 18s
+/Users/caishilin/Desktop/personal/SAG-Wiki/src-tauri/bin/sag: replacing existing signature
+
+> sag-desktop@0.2.8 build
+> svelte-check --tsconfig ./tsconfig.json && vite build
+
+Loading svelte-check in workspace: /Users/caishilin/Desktop/personal/SAG-Wiki
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+vite v6.4.4 building for production...
+transforming...
+✓ 2783 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              0.41 kB │ gzip:   0.29 kB
+dist/assets/document-bridge-B9uFjoEO.js      2.09 kB
+dist/assets/brand-icon-DEnxWZd3.png         32.71 kB
+dist/assets/MarkdownReader-Tak521DJ.css      0.14 kB │ gzip:   0.12 kB
+dist/assets/ExploreGraph--CDwVSma.css        0.35 kB │ gzip:   0.26 kB
+dist/assets/markdown-zILQ7bX1.css            1.43 kB │ gzip:   0.54 kB
+dist/assets/RichEditor-S9amug5z.css          8.63 kB │ gzip:   1.98 kB
+dist/assets/index-UbPICbm5.css             269.22 kB │ gzip:  43.16 kB
+dist/assets/document-model-CEZhl2Cc.js       1.89 kB │ gzip:   0.94 kB
+dist/assets/MarkdownReader-addDWKJM.js       5.40 kB │ gzip:   2.65 kB
+dist/assets/RichEditor-BblPMGBu.js          22.41 kB │ gzip:   9.47 kB
+dist/assets/ExploreGraph-BD5VTsUY.js       178.71 kB │ gzip:  44.79 kB
+dist/assets/index-BgaKBImq.js              923.99 kB │ gzip: 290.19 kB
+dist/assets/markdown-DNLaIC58.js         1,234.00 kB │ gzip: 432.78 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.91s
+   Compiling sag-protocol v0.1.0 (/Users/caishilin/Desktop/personal/SAG-Wiki/protocol)
+   Compiling sag-desktop v0.2.8 (/Users/caishilin/Desktop/personal/SAG-Wiki/src-tauri)
+   Compiling sag-client v0.1.0 (/Users/caishilin/Desktop/personal/SAG-Wiki/client)
+    Finished `release` profile [optimized] target(s) in 2m 01s
+       Built application at: /Users/caishilin/Desktop/personal/SAG-Wiki/src-tauri/target/release/sag-desktop
+    Bundling SAG Wiki.app (/Users/caishilin/Desktop/personal/SAG-Wiki/src-tauri/target/release/bundle/macos/SAG Wiki.app)
+     Signing with identity "-"
+Signing with identity "-"
+Signing /Users/caishilin/Desktop/personal/SAG-Wiki/src-tauri/target/release/bundle/macos/SAG Wiki.app/Contents/MacOS/sag-desktop
+/Users/caishilin/Desktop/personal/SAG-Wiki/src-tauri/target/release/bundle/macos/SAG Wiki.app/Contents/MacOS/sag-desktop: replacing existing signature
+Signing with identity "-"
+Signing /Users/caishilin/Desktop/personal/SAG-Wiki/src-tauri/target/release/bundle/macos/SAG Wiki.app
+/Users/caishilin/Desktop/personal/SAG-Wiki/src-tauri/target/release/bundle/macos/SAG Wiki.app: replacing existing signature
+        Warn skipping app notarization, no APPLE_ID & APPLE_PASSWORD & APPLE_TEAM_ID or APPLE_API_KEY & APPLE_API_ISSUER & APPLE_API_KEY_PATH environment variables found
+    Bundling SAG Wiki_0.2.8_aarch64.dmg (/Users/caishilin/Desktop/personal/SAG-Wiki/src-tauri/target/release/bundle/dmg/SAG Wiki_0.2.8_aarch64.dmg)
+     Running bundle_dmg.sh
+    Finished 2 bundles at:
+        /Users/caishilin/Desktop/personal/SAG-Wiki/src-tauri/target/release/bundle/macos/SAG Wiki.app (32.32 MiB)
+        /Users/caishilin/Desktop/personal/SAG-Wiki/src-tauri/target/release/bundle/dmg/SAG Wiki_0.2.8_aarch64.dmg (18.00 MiB)
+

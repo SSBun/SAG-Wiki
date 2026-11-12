@@ -1,0 +1,45 @@
+{
+  "installed_app": "/Applications/SAG Wiki.app",
+  "version": "0.2.8",
+  "build_number": "0.2.8",
+  "build_identity": {
+    "version": "0.2.8",
+    "build_id": "release-c7bcd83d3bddb4af",
+    "channel": "release",
+    "protocol_version": 2
+  },
+  "previous_build_identity": {
+    "version": "0.2.8",
+    "build_id": "release-08c69c843d61d681",
+    "channel": "release",
+    "protocol_version": 2
+  },
+  "backup_app": "/Users/caishilin/Library/Application Support/SAG-Wiki-Backups/20261112-110556.noindex/SAG Wiki.app",
+  "backup_data": "/Users/caishilin/Library/Application Support/SAG-Wiki-Backups/20261112-110556.noindex/daily-data",
+  "daily_data_sha256": "5e0c663561279bc9dceb9ca558c4601e258449cb84d1fb98a9bd620b2e49d491",
+  "daily_data_unchanged": true,
+  "app_tree_sha256": "8a5ec1d0e5f8c272bfa9cf6e9f5cec8bb867fc4a09e0bcdf14c31782cca59468",
+  "installed_matches_built": true,
+  "source_commit": "71c1a508aa5a6c21f753accad4dae28f46d6a848",
+  "notarized": false,
+  "cli_backup": "/Users/caishilin/Library/Application Support/SAG-Wiki-Backups/20261112-110556.noindex/cli-and-shell",
+  "managed_cli_updated": true,
+  "shell_configuration_unchanged": true,
+  "dmg_path": "/Users/caishilin/Desktop/personal/SAG-Wiki/src-tauri/target/release/bundle/dmg/SAG Wiki_0.2.8_aarch64.dmg",
+  "dmg_sha256": "8193660ab1c5b7c682c56da1d531efe7fe1034a94f0c4554a02c038a7c59d7bb",
+  "dmg_app_matches_installed": true,
+  "launch_verified": true,
+  "isolated_service": {
+    "version": "0.2.8",
+    "protocol_version": 2,
+    "build_id": "release-c7bcd83d3bddb4af",
+    "channel": "release",
+    "pid": 24691,
+    "executable": "/Applications/SAG Wiki.app/Contents/Resources/bin/sag",
+    "data_directory": "/Users/caishilin/Desktop/personal/SAG-Wiki/.cache/macos-release-data"
+  },
+  "daily_data_unchanged_after_launch": true,
+  "isolated_instance_stopped": true,
+  "managed_cli_sha256": "41b93263ece6243173f2fe5869c52d1d11598da11e6595fedce8c7ec194af823",
+  "managed_cli_receipt_matches": true
+}
