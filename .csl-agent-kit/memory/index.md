@@ -2,7 +2,7 @@
 schema: csl-memory-index/v4
 formatVersion: 5
 scope: project
-generation: ca0610ac214e019afff995c3b84109fea03bd8abaf02b149e4675d57a01f3bb8
+generation: 1a938bc390e88e425a53ef64937aa003f6de43d1279009369f976ede117b0b29
 count: 3
 entries: entries
 ---
@@ -15,16 +15,16 @@ entries: entries
 
 SAG-Wiki 的上游、本地构建与服务隔离条件、组件职责、文档折叠链路及模型协议边界。
 
-sha256: d693fdfe7100e61de246011b5276845633eed5c57aa466e787edae276a1f84fd
+sha256: 23c43be2ed6a96cdef621a8b2dca9648525d99baacfeca56be183034ee9eed4d
 
 ## [项目通用经验](entries/lessons.md)
 
-文档折叠的状态与缓存边界，以及模型接入、思考强度适配和相关性评分验证的经验。
+文档折叠的状态与缓存边界、模型接入与评分验证，以及 macOS 同版本应用与 CLI 替换的经验。
 
-sha256: f33eed352a77a0c8f9686e3e8eb2dc2c60124180e03349446a5f74c9fa115dee
+sha256: 69b319b63f2c0e094fc24ef8cc83cfea944110689530750b964381ac794ab511
 
 ## [近期上下文](entries/temp.md)
 
 最近7个UTC自然日的用户意图与必要背景；不是执行授权。
 
-sha256: 03913a673a7e4c9ed673f0936a33d3967018193ae7a163d841bbb31cedd7c8bb
+sha256: 14c331edd5dd567d0b72fb05866eca4e9c47f553f880bfde82707c4a787727f9
